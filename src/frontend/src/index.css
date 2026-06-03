@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InstrumentSerif";
+  src: url("/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrainsMono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Navy blue government primary */
+    --background: 0.97 0.01 80;
+    --foreground: 0.25 0.04 220;
+    --card: 0.99 0.005 80;
+    --card-foreground: 0.25 0.04 220;
+    --popover: 0.99 0.005 80;
+    --popover-foreground: 0.25 0.04 220;
+    /* Navy blue primary */
+    --primary: 0.6 0.11 180;
+    --primary-foreground: 0.99 0.01 0;
+    /* Saffron/gold accent */
+    --secondary: 0.72 0.16 65;
+    --secondary-foreground: 0.25 0.04 220;
+    --muted: 0.92 0.01 80;
+    --muted-foreground: 0.45 0.04 220;
+    /* Saffron CTA */
+    --accent: 0.72 0.16 65;
+    --accent-foreground: 0.25 0.04 220;
+    --destructive: 0.58 0.16 25;
+    --destructive-foreground: 0.99 0.01 0;
+    --border: 0.9 0.02 180;
+    --input: 0.99 0.005 80;
+    --ring: 0.6 0.11 180;
+    --chart-1: 0.6 0.11 180;
+    --chart-2: 0.72 0.16 65;
+    --chart-3: 0.58 0.16 25;
+    --chart-4: 0.92 0.01 80;
+    --chart-5: 0.25 0.04 220;
+    --sidebar: 0.6 0.11 180;
+    --sidebar-foreground: 0.99 0.01 0;
+    --sidebar-primary: 0.72 0.16 65;
+    --sidebar-primary-foreground: 0.25 0.04 220;
+    --sidebar-accent: 0.72 0.16 65;
+    --sidebar-accent-foreground: 0.25 0.04 220;
+    --sidebar-border: 0.9 0.02 180;
+    --sidebar-ring: 0.6 0.11 180;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "PlusJakartaSans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Lora", serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Lora", serif;
+  }
+
+  .font-body {
+    font-family: "PlusJakartaSans", system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrainsMono", monospace;
+  }
+
+  .text-saffron {
+    @apply text-accent;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded hover:bg-accent/90 active:scale-95 transition-all font-semibold cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded border border-primary hover:bg-primary/90 transition-all font-semibold cursor-pointer;
+  }
+
+  .card-section {
+    @apply bg-card border border-border rounded-lg shadow-sm hover:shadow-md transition-all;
+  }
+
+  .input-field {
+    @apply bg-input text-foreground border border-border rounded px-4 py-2 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition-all;
+  }
+
+  .heading-page {
+    font-family: "Lora", serif;
+    @apply text-4xl md:text-5xl font-bold tracking-tight text-primary;
+  }
+
+  .heading-section {
+    font-family: "Lora", serif;
+    @apply text-2xl md:text-3xl font-bold text-primary mb-6;
+  }
+
+  .accent-border {
+    @apply border-l-4 border-l-accent pl-4;
+  }
+
+  .badge-saffron {
+    @apply inline-block px-3 py-1 rounded bg-accent/20 text-accent border border-accent/40 text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .emergency-highlight {
+    @apply bg-accent text-accent-foreground px-4 py-2 rounded font-mono font-bold text-lg;
+  }
+}

@@ -1,0 +1,50 @@
+type SchoolInfo = 
+ record {
+   email: text;
+   location: text;
+   mobile: text;
+   name: text;
+   officeHours: text;
+   officePhone: text;
+   tagline: text;
+   "type": text;
+ };
+type Program = 
+ record {
+   ageGroup: text;
+   class: text;
+   description: text;
+   subjects: vec text;
+ };
+type Leader = 
+ record {
+   message: text;
+   name: text;
+   title: text;
+ };
+type Facility = 
+ record {
+   description: text;
+   name: text;
+ };
+type Event = 
+ record {
+   category: text;
+   date: text;
+   description: text;
+   title: text;
+ };
+type AdmissionsInfo = 
+ record {
+   contactNote: text;
+   eligibilityNote: text;
+   steps: vec text;
+ };
+service : {
+  getAdmissions: () -> (AdmissionsInfo) query;
+  getEvents: () -> (vec Event) query;
+  getFacilities: () -> (vec Facility) query;
+  getLeadership: () -> (vec Leader) query;
+  getPrograms: () -> (vec Program) query;
+  getSchoolInfo: () -> (SchoolInfo) query;
+}
